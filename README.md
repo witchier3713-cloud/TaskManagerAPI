@@ -1,35 +1,20 @@
 # TaskManagerAPI
+ASP.NET Core Web API task manager with JWT authentication, SQLite, EF Core, Swagger and per-user task CRUD.
 
-ASP.NET Core Web API starter for a task management app.
-
-## Features
-- JWT authentication (register/login)
-- Task CRUD endpoints
-- Per-user task ownership
-- Search and filter by status and priority
-- SQLite with Entity Framework Core
-- Swagger UI in Development
-
-## Requirements
-- .NET 10 SDK
-
-## Run locally
-```bash
+## Run
+Requires .NET 10 SDK:
+```sh
 dotnet restore
 dotnet run
 ```
-Open the Swagger URL shown in the console.
+Open `/swagger` on the local URL. Register/login, copy the returned JWT and use Swagger Authorize with `Bearer <token>`.
 
-## API endpoints
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/tasks`
-- `GET /api/tasks/{id}`
-- `POST /api/tasks`
-- `PUT /api/tasks/{id}`
-- `DELETE /api/tasks/{id}`
+## Routes
+- POST `/api/auth/register`
+- POST `/api/auth/login`
+- GET/POST `/api/tasks`
+- GET/PUT/DELETE `/api/tasks/{id}`
 
-Use the JWT returned by register/login as a Bearer token in Swagger.
+Task routes require JWT and are scoped to the logged-in user. GET list supports `status`, `priority`, and `search` filters.
 
-## Security
-Replace the development JWT key in `appsettings.json` before deployment. Never commit production secrets. Use HTTPS and consider EF Core migrations, refresh tokens, rate limiting, and automated tests for production.
+Before deploying, replace the sample JWT key in appsettings with a long random secret stored in environment variables or a secret manager. Starter database setup uses EnsureCreated; use EF migrations for production.
